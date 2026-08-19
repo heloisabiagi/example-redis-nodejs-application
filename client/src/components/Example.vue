@@ -39,7 +39,7 @@ import Panel from './Panel.vue'
 import { storeLastNonCached } from '@/storage'
 
 const API_BASE = location.hostname === 'localhost'
-  ? 'http://localhost:5000'
+  ? 'http://localhost:3000'
   : location.origin
 
 export default {

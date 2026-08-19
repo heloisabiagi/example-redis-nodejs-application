@@ -6,9 +6,9 @@ const responseTime = require('response-time');
 const cors = require('cors');
 const path = require('path');
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
-const client = redis.createClient(process.env.REDIS_ENDPOINT_URI, {
+const clientRedis = redis.createClient(process.env.REDIS_ENDPOINT_URI, {
   password: process.env.REDIS_PASSWORD,
 });
 
@@ -34,8 +34,9 @@ async function getRepos(req, res, next) {
 
     const repos = data.public_repos;
 
+    // Data is being added to Redis here, with TTL of 3600s
     if (!isNaN(repos)) {
-      client.setex(username, 3600, repos);
+      clientRedis.setex(username, 3600, repos);
       res.json(composeResponse(username, repos, false));
     } else {
       res.status(404);
@@ -56,7 +57,7 @@ app.use(cors({
 function cacheMiddleware(req, res, next) {
   const { username } = req.params;
 
-  client.get(username, (err, data) => {
+  clientRedis.get(username, (err, data) => {
     if (err) throw err;
 
     if (data !== null) {

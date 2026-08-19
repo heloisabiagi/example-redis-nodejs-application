@@ -61,14 +61,13 @@ GET microsoft
 #### Copy `.env.sample` to create `.env`. And provide the values for environment variables
 
     - REDIS_ENDPOINT_URI: Redis server URI
-    - REDIS_PASSWORD: Password to the server
 
 #### Run frontend
 
 ```sh
 cd client
 yarn
-yarn serve
+NODE_OPTIONS=--openssl-legacy-provider yarn serve
 ```
 
 #### Run backend
@@ -76,4 +75,9 @@ yarn serve
 ``` sh
 yarn
 yarn start
+```
+
+#### Start redis in the right port
+```sh
+redis-server --port 8000
 ```
